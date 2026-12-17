@@ -35,6 +35,21 @@ def test_hmac_drbg_sha256_determinism_and_reseed():
     assert out3 != out1
 
 
+def test_hmac_drbg_sha256_nist_cavp_kat():
+    """Verify bit-for-bit match with official NIST SP 800-90A CAVP HMAC_DRBG(SHA-256) vector."""
+    ent = bytes.fromhex("ca851911349384bffe89de1cbdc46e6831e44d34a4fb935ee285dd14b71a7488")
+    nonce = bytes.fromhex("659ba96c601dc69fc902940805ec0ca8")
+    expected = bytes.fromhex(
+        "e528e9abf2dece54d47c7e75e5fe302149f817ea9fb4bee6f4199697d04d5b89"
+        "d54fbb978a15b5c443c9ec21036d2460b6f73ebad0dc2aba6e624abf07745bc1"
+        "07694bb7547bb0995f70de25d6b29e2d3011bb19d27676c07162c8b5ccde0668"
+        "961df86803482cb37ed6d5c0bb8d50cf1f50d476aa0458bdaba806f48be9dcb8"
+    )
+    drbg = HmacDrbgSha256(ent, nonce=nonce, personalization_string=b"")
+    _ = drbg.generate(len(expected))
+    assert drbg.generate(len(expected)) == expected
+
+
 def test_missing_api_key_guides_user(monkeypatch):
     monkeypatch.delenv("OJANVU_API_KEY", raising=False)
     client = OjanvuQrngClient(api_key=None)

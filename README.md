@@ -74,3 +74,10 @@ Evaluated across `12,500,000` bytes (`100` bitstreams × `1,000,000` bits) gener
 | 15 | Linear Complexity | 1 | `0.759756` | `99/100` | PASS |
 
 *\*Note: Across 148 independent `NonOverlappingTemplate` sub-tests at $\alpha = 0.01$, 1 sub-test at `95/100` (`P = 0.262249`) is within expected binomial variance ($\approx 2.7$ expected); all 188/188 sub-tests satisfy `P >= 0.0001`.*
+
+### 3. Deep Hardware, Pure-Quantum, CAVP & Concurrency Audit ([`scripts/deep_validation.py`](scripts/deep_validation.py))
+- **NIST SP 800-90A CAVP KAT (`HMAC_DRBG(SHA-256)`):** **PASS** — bit-for-bit exact `1,024`-bit match against official NIST CAVP vector (also enforced in `pytest`).
+- **Multi-Batch Raw Optical ADC Audit (`5 × 10,000 = 50,000` raw samples):** All 5 live captures passed firmware `RCT/APT` (`oj_job_821eec30bdb04407` .. `oj_job_d718afcd11f44851`), with cross-batch 4-bit MCV min-entropy **`3.7711 ± 0.0176 / 4.0000` bits/sample**, Markov min-entropy `3.2134 .. 3.5090`, and max raw `LSB[0]` autocorrelation `0.0296` across lags `1..16`.
+- **Pure Unstretched Quantum Output (`4,096` bytes / `32,768` bits, zero DRBG):** Direct `/v1/qrng/seed` output (`oj_job_f21859cfc51041e6` .. `oj_job_b387bdc7c5fe4041`) passed all 8 checks: Monobit (`P=0.1246`), BlockFreq (`P=0.4998`), Runs (`P=0.7057`), CusumFwd (`P=0.0498`), CusumRev (`P=0.1798`), SpectralDFT (`P=0.6555`), ApproxEntropy (`P=0.5949`), and ByteUniformChi2 (`chi2=232.62`, `P=0.8393`).
+- **8-Thread Concurrency & Forced Multi-Reseed (`512 KiB` interval across `8 MiB`):** **PASS** in `53.70 s` with `256/256` unique 256-bit chunks and `16` live hardware reseeds.
+- **Fail-Closed Guarantee:** Invalid or missing `OJANVU_API_KEY` raises an explicit error (`HTTP 401`) and never silently falls back to classical PRNGs.
