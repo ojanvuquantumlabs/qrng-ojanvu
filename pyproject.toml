@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qrng-ojanvu"
+version = "0.1.0"
+description = "Fast, NIST SP 800-90A/90B/90C & SP 800-22 compliant Quantum Random Number Generator SDK for Python secrets, random, and NumPy BitGenerator powered by Ojanvu Planck 2."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Ojanvu Quantum Labs", email = "contact@ojanvu.com" }
+]
+requires-python = ">=3.9"
+keywords = [
+    "quantum random number generator",
+    "QRNG",
+    "NIST SP 800-90B",
+    "NIST SP 800-90A",
+    "NIST SP 800-22",
+    "HMAC_DRBG",
+    "numpy BitGenerator",
+    "post-quantum cryptography",
+    "Ojanvu",
+    "Planck 2",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "build", "twine"]
+
+[project.urls]
+Homepage = "https://www.ojanvu.com/ecosystem/"
+Documentation = "https://github.com/ojanvuquantumlabs/qrng-ojanvu#readme"
+Repository = "https://github.com/ojanvuquantumlabs/qrng-ojanvu"
+Issues = "https://github.com/ojanvuquantumlabs/qrng-ojanvu/issues"
+
+[tool.setuptools.packages.find]
+include = ["qrng_ojanvu*"]
