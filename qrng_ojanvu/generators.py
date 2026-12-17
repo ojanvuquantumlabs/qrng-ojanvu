@@ -81,6 +81,21 @@ class QuantumRngStream:
             return val
 
 
+class _NumpyBitGenStruct(ctypes.Structure):
+    _fields_ = [
+        ("state", ctypes.c_void_p),
+        ("next_uint64", ctypes.CFUNCTYPE(ctypes.c_uint64, ctypes.c_void_p)),
+        ("next_uint32", ctypes.CFUNCTYPE(ctypes.c_uint32, ctypes.c_void_p)),
+        ("next_double", ctypes.CFUNCTYPE(ctypes.c_double, ctypes.c_void_p)),
+        ("next_raw", ctypes.CFUNCTYPE(ctypes.c_uint64, ctypes.c_void_p)),
+    ]
+
+
+_PyCapsule_GetPointer = ctypes.pythonapi.PyCapsule_GetPointer
+_PyCapsule_GetPointer.restype = ctypes.c_void_p
+_PyCapsule_GetPointer.argtypes = [ctypes.py_object, ctypes.c_char_p]
+
+
 class OjanvuBitGenerator(np.random.BitGenerator):
     """
     1-line drop-in `numpy.random.BitGenerator` backed by Ojanvu Planck 2.
@@ -122,12 +137,14 @@ class OjanvuBitGenerator(np.random.BitGenerator):
         self._bitgen_struct = self._build_bitgen()
 
     def _build_bitgen(self):
-        # Populate PyCapsule-compatible BitGenerator callbacks if supported, else state dict
-        return {
-            "next_uint64": self._next64_cb,
-            "next_uint32": self._next32_cb,
-            "next_double": self._next_double_cb,
-        }
+        ptr = _PyCapsule_GetPointer(self.capsule, b"BitGenerator")
+        bg_struct = _NumpyBitGenStruct.from_address(ptr)
+        bg_struct.state = None
+        bg_struct.next_uint64 = self._next64_cb
+        bg_struct.next_uint32 = self._next32_cb
+        bg_struct.next_double = self._next_double_cb
+        bg_struct.next_raw = self._next64_cb
+        return bg_struct
 
     @property
     def receipt_urls(self) -> list[str]:

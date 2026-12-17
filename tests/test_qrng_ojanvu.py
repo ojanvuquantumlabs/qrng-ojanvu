@@ -77,4 +77,8 @@ def test_bitgenerator_raw_and_speed_ci(monkeypatch):
     arr = bg.random_raw(size=(1024,))
     assert arr.shape == (1024,)
     assert arr.dtype == np.uint64
+    rng = np.random.Generator(bg)
+    assert len(rng.bytes(128)) == 128
+    assert rng.standard_normal(16).shape == (16,)
+    assert np.all((rng.random(16) >= 0.0) & (rng.random(16) < 1.0))
     assert bg.receipt_urls == ["https://cloud.ojanvu.com/verify?job=oj_job_qrng_ci"]
