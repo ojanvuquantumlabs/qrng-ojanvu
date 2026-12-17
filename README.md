@@ -44,6 +44,16 @@ Reproducible via [`scripts/advantage_benchmark.py`](scripts/advantage_benchmark.
 | **Monte Carlo $\pi$ (`1M` 2D points)** | Exact $\pi$: `3.141593` | **`3.140136`** (error `0.001457`, `4.742 s`) | Zero-seed-bias drop-in `np.random.Generator` replacement |
 | **Cryptographic Auditability** | Unauditable local `/dev/urandom` | `bg.receipt_urls` ([oj_job_d31d7cea54cb47ea](https://cloud.ojanvu.com/verify?job=oj_job_d31d7cea54cb47ea)) | Tamper-evident hardware proof on `cloud.ojanvu.com/verify` |
 
+### PQC / AES-256-GCM Security & Hybrid Optical QUBO Local-Minima Benchmarks
+![qrng-ojanvu PQC & QUBO Local-Minima Benchmarks](benchmarks/qrng_benchmark_charts.png)
+
+1. **Cloned VM/Container PQC & Cryptographic Uniqueness ([`scripts/pqc_security_benchmark.py`](scripts/pqc_security_benchmark.py)):**
+   - Across `8` cloned workers, snapshot PRNG produced `12.5%` unique keys/nonces (`87.5%` collision rate) and suffered a **100% AES-256-GCM Two-Time-Pad plaintext breach**.
+   - Live Planck 2 `qrng-ojanvu` achieved **`100.0%` uniqueness (`0%` collision)** across AES-256-GCM nonces, `Ed25519` signing keys, `X25519` key exchanges, and `ML-KEM-768` (`64`-byte `d||z`) PQC seeds ([oj_job_ec76e9c2ff034f84](https://cloud.ojanvu.com/verify?job=oj_job_ec76e9c2ff034f84) .. [oj_job_85be47b41b4940d7](https://cloud.ojanvu.com/verify?job=oj_job_85be47b41b4940d7)), plus `18,817 nonces/s` (`100,000` 96-bit nonces in `5.31 s`) via `OjanvuBitGenerator`.
+2. **64-Variable Frustrated Spin-Glass QUBO Local-Minima Escape ([`scripts/qubo_local_minima_benchmark.py`](scripts/qubo_local_minima_benchmark.py)):**
+   - **Honest distinction:** Pure `qrng-ojanvu` multi-start greedy (`-491.99` mean) and classical PRNG greedy (`-497.57` mean) both get trapped in shallow local minima — proving QRNG entropy alone does not tunnel past energy barriers.
+   - **Planck 2 Optical QUBO (`/v1/solve/qubo`, 3/3 runs):** Hit the global optimum **`-552.9902` RAW on 3/3 runs (`100%` hit rate, `-552.99` mean)** vs Simulated Annealing `20×300` (`-542.10` mean), verified on [oj_job_3201b0c87c5749c5](https://cloud.ojanvu.com/verify?job=oj_job_3201b0c87c5749c5), [oj_job_c8fca38033074246](https://cloud.ojanvu.com/verify?job=oj_job_c8fca38033074246), and [oj_job_4d756025d13d4ae3](https://cloud.ojanvu.com/verify?job=oj_job_4d756025d13d4ae3).
+
 ## Official NIST Validation Results (Live Planck 2)
 
 ### 1. NIST SP 800-90B Raw Physical Entropy Audit

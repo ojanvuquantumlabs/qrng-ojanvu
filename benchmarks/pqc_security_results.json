@@ -1,0 +1,31 @@
+{
+  "n_workers": 8,
+  "cloned_prng": {
+    "aes_gcm_nonce_uniqueness_pct": 12.5,
+    "aes_gcm_two_time_pad_breach": true,
+    "ed25519_uniqueness_pct": 12.5,
+    "x25519_uniqueness_pct": 12.5,
+    "mlkem768_seed_uniqueness_pct": 12.5
+  },
+  "planck2_qrng": {
+    "aes_gcm_nonce_uniqueness_pct": 100.0,
+    "aes_gcm_two_time_pad_breach": false,
+    "ed25519_uniqueness_pct": 100.0,
+    "x25519_uniqueness_pct": 100.0,
+    "mlkem768_seed_uniqueness_pct": 100.0,
+    "pure_key_avg_s": 6.373157093752525,
+    "bulk_100k_nonces_s": 5.314410499995574,
+    "bulk_nonces_per_sec": 18816.762461251965,
+    "receipts": [
+      "https://cloud.ojanvu.com/verify?job=oj_job_ec76e9c2ff034f84",
+      "https://cloud.ojanvu.com/verify?job=oj_job_d59e92a9ed454255",
+      "https://cloud.ojanvu.com/verify?job=oj_job_79591f01edcc4e83",
+      "https://cloud.ojanvu.com/verify?job=oj_job_1ae2dca291a946d4",
+      "https://cloud.ojanvu.com/verify?job=oj_job_48f40292971c49f0",
+      "https://cloud.ojanvu.com/verify?job=oj_job_2caa48e3e93047d8",
+      "https://cloud.ojanvu.com/verify?job=oj_job_e0a9ba61ecce4259",
+      "https://cloud.ojanvu.com/verify?job=oj_job_a0b4da161534437f",
+      "https://cloud.ojanvu.com/verify?job=oj_job_85be47b41b4940d7"
+    ]
+  }
+}

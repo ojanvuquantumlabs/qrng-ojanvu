@@ -1,0 +1,45 @@
+{
+  "problem": "64-Variable Frustrated Spin-Glass QUBO (minimize x^T Q x)",
+  "classical_prng_greedy_20": {
+    "best": -552.9902,
+    "mean": -497.56919500000004,
+    "worst": -430.47040000000004,
+    "wall_s": 0.03124791703885421
+  },
+  "qrng_only_greedy_20": {
+    "best": -552.9902,
+    "mean": -491.98745499999984,
+    "worst": -431.0135,
+    "wall_s": 7.59608395898249
+  },
+  "classical_sim_annealing_20x300": {
+    "best": -552.9902000000006,
+    "mean": -542.1025600000003,
+    "worst": -518.7323000000002,
+    "wall_s": 0.582350041018799
+  },
+  "planck2_optical_qubo_raw": {
+    "best": -552.9902,
+    "mean": -552.9902,
+    "energies": [
+      -552.9902,
+      -552.9902,
+      -552.9902
+    ],
+    "wall_s": 7.002484722353984,
+    "receipts": [
+      "https://cloud.ojanvu.com/verify?job=oj_job_3201b0c87c5749c5",
+      "https://cloud.ojanvu.com/verify?job=oj_job_c8fca38033074246",
+      "https://cloud.ojanvu.com/verify?job=oj_job_4d756025d13d4ae3"
+    ]
+  },
+  "hybrid_qrng_planck2_qubo": {
+    "best": -552.9902,
+    "mean": -552.9902,
+    "energies": [
+      -552.9902,
+      -552.9902,
+      -552.9902
+    ]
+  }
+}
